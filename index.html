@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miles, Storms &amp; Morning Jalebis · For Sakshi (2025 → 2027)</title>
+
+  <!-- Authentic Handwritten, Typewriter & Storybook Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- FULL-VIEWPORT STATIC WOODEN DESK & COTTON-RAG SCRAPBOOK PAGE -->
+  <div id="deskWrapper" class="desk-wrapper">
+
+    <!-- Ambient Weather & Sparkler Canvas Overlay -->
+    <canvas id="fxCanvas" class="fx-canvas"></canvas>
+
+    <!-- THE PHYSICAL OPEN SCRAPBOOK SPREAD (Static — never scrolls!) -->
+    <main id="scrapbookPage" class="scrapbook-page" aria-label="Interactive Scrapbook Story">
+
+      <!-- Dynamic Paper Lighting / Mood Wash Overlay -->
+      <div id="moodWash" class="mood-wash"></div>
+
+      <!-- TOP JOURNAL HEADER: Postmark Stamp + Torn Notebook Story Strip -->
+      <header class="page-top-bar">
+        <div class="torn-note-card">
+          <div class="washi-strip washi-top-left"></div>
+          <div class="postmark-row">
+            <span id="chapterStamp" class="ink-stamp">JULY 2025</span>
+            <span id="chapterRoute" class="typewriter-meta">TEMPE, AZ ✈ INDIA</span>
+            <span id="liveStatBadge" class="distance-pill">13,400 km</span>
+          </div>
+          <h1 id="chapterTitle" class="story-heading">Touchdown: 13,400 km Finally Hit Zero</h1>
+          <p id="chapterNarrative" class="handwritten-story">
+            Drag the folded airmail plane across the ocean from Arizona to India to bring us face-to-face again.
+          </p>
+        </div>
+
+        <!-- Tactile Instruction Prompt + Film Roll Drawer Button -->
+        <div class="top-right-tools">
+          <div id="dragPromptPill" class="drag-prompt-pill">
+            <span class="pulse-dot"></span>
+            <span id="dragPromptText">Drag the airplane along the ink line →</span>
+          </div>
+          <button id="toggleFilmBtn" class="craft-btn" type="button" onclick="toggleFilmDrawer()">
+            🎞️ <span id="filmCountLabel">Chapter Film (3)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- INTERACTIVE SCRAPBOOK STAGE (1100 x 540 Coordinate Space)         -->
+      <!-- Watercolor die-cut stickers, Polaroids, torn seam & drag paths    -->
+      <!-- ================================================================= -->
+      <section id="stageArea" class="stage-area">
+
+        <!-- Center Vertical Torn-Paper Seam (Visible in Chapters 7, 8, 9) -->
+        <div id="tornSeamLayer" class="torn-seam-layer hidden">
+          <svg viewBox="0 0 120 520" class="torn-seam-svg" preserveAspectRatio="none">
+            <path d="M60,0 L48,68 L69,135 L44,208 L71,280 L49,356 L66,435 L55,520"
+                  fill="none" stroke="rgba(42,33,26,0.52)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64,0 L52,68 L73,135 L48,208 L75,280 L53,356 L70,435 L59,520"
+                  fill="none" stroke="rgba(255,252,246,0.88)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <!-- Golden floral washi tape strip that unrolls dynamically as she drags in Ch 9! -->
+          <div id="unrolledWashiStrip" class="unrolled-washi-strip" style="height: 0%;"></div>
+        </div>
+
+        <!-- Static & Progressive Scene Stickers / Landmarks / Taped Polaroids -->
+        <div id="sceneDecorLayer" class="scene-decor-layer"></div>
+
+        <!-- SVG Ink Guide Track Layer (Unfilled dashed line + Drawn fountain-pen trail + Destination Stamp) -->
+        <svg id="pathSvg" viewBox="0 0 1100 520" class="path-svg" preserveAspectRatio="xMidYMid meet">
+          <!-- Soft shadow under ink line -->
+          <path id="guidePathBg" d="" fill="none" stroke="rgba(92, 61, 34, 0.25)" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round" />
+          <!-- Solid drawn fountain-pen trail behind dragged item -->
+          <path id="drawnPathFg" d="" fill="none" stroke="#B84A27" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Start Anchor Ring -->
+          <g id="startAnchorGroup">
+            <circle id="startCircle" cx="0" cy="0" r="9" fill="#FFFDF8" stroke="#8C583A" stroke-width="2.5" />
+          </g>
+
+          <!-- Destination Target Stamp Ring (Also clickable for accessibility) -->
+          <g id="endTargetGroup" class="cursor-pointer" onclick="autoCompleteCurrentDrag()">
+            <circle id="endOuterRing" cx="0" cy="0" r="24" fill="rgba(184, 74, 39, 0.10)" stroke="#B84A27" stroke-width="2" stroke-dasharray="5 4" />
+            <circle id="endInnerDot" cx="0" cy="0" r="7" fill="#B84A27" />
+          </g>
+        </svg>
+
+        <!-- THE DRAGGABLE PHYSICAL SCRAPBOOK OBJECT (Sticker grabbed by finger/mouse!) -->
+        <div id="dragHandle" class="drag-handle" role="slider" tabindex="0"
+             aria-label="Drag scrapbook item along the path to advance the story"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="drag-hint-ring"></div>
+          <img id="dragStickerImg" src="assets/stickers/airmail_plane.png" alt="Draggable scrapbook prop" draggable="false" />
+          <span id="dragFloatingTag" class="drag-floating-tag">Drag me ✈</span>
+        </div>
+
+        <!-- CHAPTER COMPLETION WAX-SEAL NEXT RIBBON (Appears once object reaches end of line!) -->
+        <div id="nextChapterRibbon" class="next-chapter-ribbon hidden">
+          <button type="button" class="replay-link" onclick="replayCurrentChapter()">↺ Drag again</button>
+          <button id="nextChapterBtn" type="button" class="wax-next-btn" onclick="goNextChapter()">
+            <span class="wax-seal-dot">♥</span>
+            <span id="nextChapterBtnText">Turn to Next Memory →</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE-OUT 35MM KODAK FILM & POLAROID CONTACT DRAWER               -->
+      <!-- ================================================================= -->
+      <aside id="filmDrawer" class="film-drawer">
+        <div class="film-sprockets"></div>
+        <div class="film-header-bar">
+          <span id="filmDrawerTitle" class="typewriter-meta text-amber-200">KODAK PORTRA 400 · 01-reunion/</span>
+          <div class="film-actions">
+            <label class="test-upload-label">
+              + Preview Local Photo
+              <input type="file" accept="image/*" hidden onchange="previewLocalPhoto(event)" />
+            </label>
+            <button type="button" class="film-close-btn" onclick="toggleFilmDrawer()">✕</button>
+          </div>
+        </div>
+        <div id="filmFramesTrack" class="film-frames-track"></div>
+        <div class="film-sprockets"></div>
+      </aside>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- PINNED INTERACTIVE SCRAPBOOK TIMELINE BELOW EVERYTHING              -->
+    <!-- =================================================================== -->
+    <nav class="bottom-timeline" aria-label="Story Timeline">
+      <button type="button" class="tl-step-btn" onclick="stepChapter(-1)" aria-label="Previous memory">‹</button>
+      <div id="timelineNodes" class="timeline-nodes"></div>
+      <button type="button" class="tl-step-btn" onclick="stepChapter(1)" aria-label="Next memory">›</button>
+    </nav>
+
+  </div>
+
+  <!-- LIGHTBOX FOR FULL-SIZE POLAROID VIEW -->
+  <div id="polaroidModal" class="polaroid-modal hidden" onclick="closePolaroidModal()">
+    <div class="polaroid-modal-card" onclick="event.stopPropagation()">
+      <div class="washi-strip washi-modal-top"></div>
+      <button type="button" class="modal-close-x" onclick="closePolaroidModal()">✕</button>
+      <div id="modalPhotoBox" class="modal-photo-box"></div>
+      <p id="modalPhotoCaption" class="modal-photo-caption"></p>
+      <span id="modalPhotoPath" class="modal-photo-path"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

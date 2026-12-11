@@ -1,0 +1,845 @@
+:root {
+  --ink-dark: #2a1e15;
+  --ink-Warm: #5c4028;
+  --stamp-red: #b84a27;
+  --stamp-maroon: #8c1d40;
+  --paper-cream: #fbf6eb;
+  --kraft-tan: #e8d8be;
+  --gold-accent: #d99b26;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #2b1d12;
+  color: var(--ink-dark);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  user-select: none;
+}
+
+/* ========================================================================= */
+/* PHOTOREALISTIC WOODEN DESK + COTTON-RAG SCRAPBOOK SPREAD                  */
+/* ========================================================================= */
+.desk-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: url('assets/scrapbook_desk.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+}
+
+.scrapbook-page {
+  position: relative;
+  flex: 1;
+  width: min(1240px, 95vw);
+  margin: 10px auto 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Dynamic ambient weather/mood tint over the cotton paper */
+.mood-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: background 0.8s ease;
+}
+
+/* ========================================================================= */
+/* TOP JOURNAL STRIP & TORN NOTEBOOK CARD                                    */
+/* ========================================================================= */
+.page-top-bar {
+  position: relative;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 0;
+  pointer-events: none;
+}
+
+.torn-note-card {
+  position: relative;
+  max-width: 590px;
+  background: rgba(253, 249, 240, 0.92);
+  border: 1px solid rgba(138, 106, 72, 0.28);
+  padding: 12px 18px 12px;
+  border-radius: 3px;
+  box-shadow:
+    0 3px 8px rgba(42, 27, 14, 0.10),
+    0 12px 24px rgba(42, 27, 14, 0.08);
+  transform: rotate(-0.5deg);
+  pointer-events: auto;
+}
+
+.washi-strip {
+  position: absolute;
+  width: 84px;
+  height: 22px;
+  background: linear-gradient(90deg, rgba(226, 178, 117, 0.72), rgba(238, 198, 142, 0.66));
+  border-left: 2px dotted rgba(120, 80, 40, 0.35);
+  border-right: 2px dotted rgba(120, 80, 40, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.washi-top-left {
+  top: -10px;
+  left: 22px;
+  transform: rotate(-4deg);
+}
+
+.postmark-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+
+.ink-stamp {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--stamp-red);
+  border: 1.8px solid var(--stamp-red);
+  padding: 2px 8px;
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+  background: rgba(184, 74, 39, 0.06);
+}
+
+.typewriter-meta {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-Warm);
+}
+
+.distance-pill {
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 12px;
+  background: rgba(92, 64, 40, 0.11);
+  color: var(--ink-dark);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.story-heading {
+  margin: 2px 0 3px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-dark);
+}
+
+.handwritten-story {
+  margin: 0;
+  font-family: 'Caveat', 'Bradley Hand', cursive, serif;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.24;
+  color: #3d2b1c;
+}
+
+/* Right-side tools */
+.top-right-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.drag-prompt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 1.5px dashed var(--stamp-red);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 12.5px;
+  color: var(--stamp-red);
+  box-shadow: 0 4px 12px rgba(42, 27, 14, 0.12);
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--stamp-red);
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+.craft-btn {
+  cursor: pointer;
+  background: #2c1e14;
+  color: #fbf4e4;
+  border: 1px solid #4e3725;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: 'Special Elite', ui-monospace, monospace;
+  font-size: 12.5px;
+  box-shadow: 0 4px 12px rgba(25, 15, 8, 0.25);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.craft-btn:hover {
+  transform: translateY(-1px);
+  background: #3d2a1c;
+}
+
+/* ========================================================================= */
+/* INTERACTIVE SCRAPBOOK STAGE & DIE-CUT WATERCOLOR STICKERS                 */
+/* ========================================================================= */
+.stage-area {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 310px;
+  z-index: 10;
+  touch-action: none;
+}
+
+.scene-decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Placed Watercolor Stickers on the Paper */
+.placed-sticker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  filter:
+    drop-shadow(0 3px 4px rgba(38, 24, 12, 0.19))
+    drop-shadow(0 10px 18px rgba(38, 24, 12, 0.11));
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Realistic Taped Polaroid Frame on the Scrapbook Spread */
+.taped-polaroid {
+  position: absolute;
+  width: clamp(118px, 13.5vw, 156px);
+  background: #fffdf9;
+  padding: 7px 7px 24px;
+  border-radius: 2px;
+  border: 1px solid rgba(160, 140, 115, 0.35);
+  box-shadow:
+    0 4px 8px rgba(35, 22, 10, 0.18),
+    0 14px 26px rgba(35, 22, 10, 0.12);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.taped-polaroid:hover {
+  z-index: 30;
+  filter: brightness(1.02);
+}
+
+.taped-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 52px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(230, 186, 126, 0.68);
+  border-left: 1.5px dotted rgba(120, 82, 42, 0.35);
+  border-right: 1.5px dotted rgba(120, 82, 42, 0.35);
+}
+
+.polaroid-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3.3;
+  background-color: #ebe0cc;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(120, 96, 68, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle glossy diagonal sheen across Polaroid emulsion */
+.polaroid-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 48%);
+  pointer-events: none;
+}
+
+.polaroid-slot-hint {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  color: #6f563d;
+  opacity: 0.85;
+}
+
+.polaroid-caption {
+  margin: 6px 0 0;
+  font-family: 'Caveat', cursive, serif;
+  font-size: 16px;
+  line-height: 1.05;
+  text-align: center;
+  color: #2d2015;
+}
+
+/* Rubber Postmark Stamp / Milestone Tag on Paper */
+.paper-postmark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 11px;
+  border: 2px solid rgba(154, 68, 38, 0.72);
+  border-radius: 4px;
+  background: rgba(253, 248, 238, 0.86);
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  color: #7c2d12;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(42, 27, 14, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Handwritten Fountain-Pen Margin Note directly on the Cotton Paper */
+.margin-pen-note {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 250px;
+  font-family: 'Caveat', cursive, serif;
+  font-size: clamp(19px, 2.1vw, 24px);
+  line-height: 1.15;
+  color: #4a2e1b;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* ========================================================================= */
+/* TORN SEAM & UNROLLING FLORAL GOLDEN WASHI TAPE (Chapters 7, 8, 9)         */
+/* ========================================================================= */
+.torn-seam-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 90px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.torn-seam-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.unrolled-washi-strip {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%) rotate(-1deg);
+  background:
+    radial-gradient(circle at 10px 10px, rgba(255, 250, 230, 0.85) 2.5px, transparent 3px),
+    radial-gradient(circle at 24px 22px, rgba(255, 245, 215, 0.8) 2.5px, transparent 3px),
+    linear-gradient(180deg, rgba(228, 173, 76, 0.82), rgba(212, 152, 56, 0.82));
+  background-size: 34px 32px, 34px 32px, 100% 100%;
+  border-top: 2px dotted rgba(140, 95, 30, 0.35);
+  border-bottom: 2px dashed rgba(140, 95, 30, 0.45);
+  box-shadow: 0 2px 6px rgba(60, 38, 12, 0.16);
+  border-radius: 2px;
+}
+
+/* ========================================================================= */
+/* SVG GUIDE TRACK & DRAGGABLE PHYSICAL STICKER HANDLE                       */
+/* ========================================================================= */
+.path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  overflow: visible;
+}
+
+.drag-handle {
+  position: absolute;
+  z-index: 22;
+  width: clamp(92px, 11vw, 134px);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter:
+    drop-shadow(0 6px 8px rgba(36, 22, 10, 0.26))
+    drop-shadow(0 14px 22px rgba(36, 22, 10, 0.16));
+  transition: filter 0.18s ease;
+}
+
+.drag-handle:active,
+.drag-handle.is-dragging {
+  cursor: grabbing;
+  filter:
+    drop-shadow(0 14px 16px rgba(36, 22, 10, 0.36))
+    drop-shadow(0 24px 34px rgba(36, 22, 10, 0.22));
+}
+
+.drag-handle img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+
+.drag-handle.is-dragging img {
+  transform: scale(1.09);
+}
+
+.drag-hint-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed rgba(184, 74, 39, 0.65);
+  background: radial-gradient(circle, rgba(245, 184, 95, 0.22), transparent 70%);
+  animation: ringBreathe 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.drag-handle.is-dragging .drag-hint-ring,
+.drag-handle.is-complete .drag-hint-ring {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ringBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+  50% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.95; }
+}
+
+.drag-floating-tag {
+  margin-top: 2px;
+  background: #2a1e15;
+  color: #fff9ed;
+  font-family: 'Special Elite', monospace;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* ========================================================================= */
+/* WAX-SEAL NEXT MEMORY RIBBON (Unlocked when drag reaches destination!)     */
+/* ========================================================================= */
+.next-chapter-ribbon {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: popRibbon 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popRibbon {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wax-next-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #fdf6e7;
+  color: #2a1e15;
+  border: 2px solid #b84a27;
+  padding: 9px 18px 9px 11px;
+  border-radius: 999px;
+  font-family: 'Special Elite', monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(42, 22, 10, 0.28);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.wax-next-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: #fffbf2;
+}
+
+.wax-seal-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #dc2626, #881337);
+  color: #fde68a;
+  font-size: 13px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.replay-link {
+  cursor: pointer;
+  background: rgba(253, 248, 238, 0.88);
+  border: 1px solid rgba(92, 64, 40, 0.35);
+  color: #5c4028;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+}
+
+/* ========================================================================= */
+/* 35MM KODAK FILM ROLL DRAWER                                               */
+/* ========================================================================= */
+.film-drawer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  z-index: 32;
+  background: #181615;
+  color: #f4d694;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(15, 10, 5, 0.55);
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+.film-drawer.is-open {
+  transform: translateY(0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.film-sprockets {
+  height: 9px;
+  margin: 5px 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 9px,
+    #efe6d6 9px,
+    #efe6d6 19px,
+    transparent 19px,
+    transparent 30px
+  );
+  opacity: 0.88;
+}
+
+.film-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 14px 6px;
+}
+
+.film-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.test-upload-label {
+  cursor: pointer;
+  background: rgba(244, 214, 148, 0.16);
+  border: 1px solid rgba(244, 214, 148, 0.4);
+  color: #f8e3b4;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+}
+
+.film-close-btn {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.film-frames-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 14px 8px;
+}
+
+.film-cell {
+  cursor: pointer;
+  flex: 0 0 165px;
+  background: #272320;
+  border: 1px solid rgba(244, 214, 148, 0.32);
+  border-radius: 3px;
+  padding: 6px;
+  text-align: left;
+  color: #fdf6e7;
+  transition: transform 0.16s ease;
+}
+.film-cell:hover {
+  transform: scale(1.03);
+}
+
+.film-cell-code {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  color: #f4d694;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.film-cell-thumb {
+  height: 82px;
+  background-color: #36302b;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  color: rgba(255, 245, 225, 0.65);
+  padding: 6px;
+  text-align: center;
+}
+
+.film-cell-cap {
+  margin-top: 5px;
+  font-family: 'Caveat', cursive, serif;
+  font-size: 16px;
+  line-height: 1.1;
+  color: #fff7e6;
+}
+
+/* ========================================================================= */
+/* PINNED BOTTOM TIMELINE BAR ("BELOW ALL THAT THERE WILL BE A TIMELINE")    */
+/* ========================================================================= */
+.bottom-timeline {
+  position: relative;
+  z-index: 30;
+  height: 54px;
+  background: rgba(31, 21, 13, 0.90);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(235, 198, 145, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.tl-step-btn {
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 222, 185, 0.35);
+  background: rgba(255, 248, 235, 0.10);
+  color: #fdf5e6;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tl-step-btn:hover {
+  background: rgba(255, 248, 235, 0.22);
+}
+
+.timeline-nodes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  max-width: 1020px;
+  padding: 4px 2px;
+}
+
+.tl-node {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 222, 185, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(253, 245, 230, 0.72);
+  font-family: 'Special Elite', monospace;
+  font-size: 11.5px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.tl-node:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+}
+.tl-node.is-active {
+  background: #f5ead4;
+  color: #2a1e15;
+  border-color: #e2b874;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(245, 196, 81, 0.35);
+}
+.tl-node.is-done {
+  border-color: rgba(235, 180, 95, 0.55);
+  color: #f7d99c;
+}
+
+/* ========================================================================= */
+/* POLAROID LIGHTBOX MODAL                                                   */
+/* ========================================================================= */
+.polaroid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 13, 8, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.polaroid-modal-card {
+  position: relative;
+  width: min(420px, 92vw);
+  background: #fffdf8;
+  padding: 16px 16px 26px;
+  border-radius: 3px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.washi-modal-top {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.modal-close-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  cursor: pointer;
+  border: none;
+  background: rgba(42, 30, 21, 0.08);
+  color: #2a1e15;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+.modal-photo-box {
+  width: 100%;
+  min-height: 240px;
+  max-height: 55vh;
+  background: #ece1cd;
+  border: 1px solid rgba(120, 95, 65, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+.modal-photo-box img {
+  max-width: 100%;
+  max-height: 50vh;
+  object-fit: contain;
+}
+
+.modal-photo-caption {
+  margin: 14px 0 4px;
+  font-family: 'Caveat', cursive, serif;
+  font-size: 25px;
+  color: #2a1e15;
+}
+
+.modal-photo-path {
+  font-family: 'Special Elite', monospace;
+  font-size: 11.5px;
+  color: #7c6248;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .taped-polaroid {
+    width: 104px;
+    padding: 5px 5px 18px;
+  }
+  .polaroid-caption {
+    font-size: 13.5px;
+  }
+  .drag-handle {
+    width: 82px;
+  }
+  .torn-note-card {
+    padding: 9px 12px;
+  }
+}
